@@ -20,9 +20,11 @@ class zzClockPlusView extends WatchUi.DataField {
     // ---- 설정 ----
     private var _is24 as Boolean = true;
     private var _tempF as Boolean = false;
-    // 배경색 : 0 기기 화면색에 맞춤 (1050/1060 은 #17181D / #DCDCDC)
+    // 배경색 : 0 기기 화면색에 맞춤 (1050/1060 의 어두운 배경은 #17181D)
     //          1 기기가 알려준 검정·흰색 그대로 (기본, 지금까지의 동작)
-    //          2 투명 - 칠하지 않아 기기 배경이 그대로 비친다
+    //          2 투명 - 더는 쓰지 않는다. 배경을 안 칠하면 앞 화면 글자가
+    //            남아 겹쳐 보인다 (데이터 필드는 매번 스스로 지워야 한다).
+    //            예전에 2 로 저장해 둔 기기는 0 으로 본다
     enum { BG_AUTO, BG_PLAIN, BG_CLEAR }
     private var _bgMode as Number = BG_AUTO;
     private var _units as Boolean = true;
@@ -48,6 +50,9 @@ class zzClockPlusView extends WatchUi.DataField {
     private var _wide as Boolean = false;
     // 1050 / 1060 (화면폭 480 이상). onUpdate 에서 매번 묻지 않는다
     private var _big as Boolean = false;
+    // 기기 야간 모드. 배경이 투명일 때 글자색을 정하는 데 쓴다.
+    // 매 프레임 getDeviceSettings() 를 부르지 않고, 앱의 onNightModeChanged 에서 갱신한다
+    private var _nightMode as Boolean = false;
     private var _low as Boolean = false;          // 높이가 낮은 넓은 칸: 한 줄 배치
     private var _amInRow as Boolean = false;      // 오전/오후를 상태 줄에 넣음 (540/840 10필드 칸)
     private var _L as Number = 0, _T as Number = 0, _R as Number = 0, _B as Number = 0;
@@ -65,6 +70,13 @@ class zzClockPlusView extends WatchUi.DataField {
     function initialize() {
         DataField.initialize();
         readSettings();
+        readNightMode();
+    }
+
+    // 기기 야간 모드 읽기 (API 4.1.2 이상. 구형 펌웨어에서는 없을 수 있다)
+    function readNightMode() as Void {
+        var ds = System.getDeviceSettings();
+        _nightMode = (ds has :isNightModeEnabled) ? (ds.isNightModeEnabled == true) : false;
     }
 
     function readSettings() as Void {
@@ -78,7 +90,7 @@ class zzClockPlusView extends WatchUi.DataField {
         _alertGps = boolProp("alertRecording", true);
         _alertMileage = boolProp("alertMileage", true);
         var bm = numProp("bgMode");
-        _bgMode = (bm >= 0 && bm <= 2) ? bm : BG_AUTO;
+        _bgMode = (bm == BG_PLAIN) ? BG_PLAIN : BG_AUTO;
         _tempV = -9999; _battV = -1; _clockKey = -1;
     }
 
@@ -213,16 +225,16 @@ class zzClockPlusView extends WatchUi.DataField {
     function onUpdate(dc as Graphics.Dc) as Void {
         var sys = getBackgroundColor();
         var sysClear = (sys == Graphics.COLOR_TRANSPARENT);   // 기기가 "투명"이라고 알려준 경우
-        var night = (sys == Graphics.COLOR_BLACK || sysClear);
+        // 투명이면 배경색으로는 주야를 알 수 없으니 기기 야간 모드를 본다.
+        // (밝은 지도 위에 흰 글자가 되던 문제)
+        var night = (sys == Graphics.COLOR_BLACK) || (sysClear && _nightMode);
         var soft = (_bgMode == BG_AUTO) && _big;   // _big = 1050 / 1060
-        var fg = night ? Graphics.COLOR_WHITE
-                       : (soft ? 0x313152 : Graphics.COLOR_BLACK);
+        // 밝은 배경은 1050/1060 도 순흰색이다. 전에 #DCDCDC 로 칠했더니
+        // 1050 사용자가 "기본 필드는 흰색인데 이것만 회색"이라고 알려왔다.
+        // 어두운 배경만 순검정이 아니라 #17181D (포럼 실측값).
+        var fg = night ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
         var bg = night ? (soft ? 0x17181D : Graphics.COLOR_BLACK)
-                       : (soft ? 0xDCDCDC : Graphics.COLOR_WHITE);
-        // 투명 : 칠하지 않아 기기 배경이 그대로 비친다 (경보 때는 아래에서 덮어쓴다)
-        if (_bgMode == BG_CLEAR || (_bgMode == BG_AUTO && sysClear)) {
-            bg = Graphics.COLOR_TRANSPARENT;
-        }
+                       : Graphics.COLOR_WHITE;
         var alertBg = false;
         if (_gpsAlert) {                              // 1초 간격 깜빡임
             if (_tick % 2 == 0) { bg = Graphics.COLOR_RED; alertBg = true; }
@@ -263,7 +275,7 @@ class zzClockPlusView extends WatchUi.DataField {
             _clockKey = key;
             var hr = ct.hour;
             if (!_is24) {
-                _ampm = _units ? ((hr < 12) ? "AM" : "PM") : "";    // 단위 숨김 모드에서는 오전/오후도 숨김
+                _ampm = (hr < 12) ? "AM" : "PM";                    // 단위 표시와 무관하게 12시간제면 표시
                 hr = hr % 12; if (hr == 0) { hr = 12; }
             } else {
                 _ampm = "";
@@ -281,6 +293,9 @@ class zzClockPlusView extends WatchUi.DataField {
             if (!_fitChecked) {                      // 값이 바뀐 경우에만 폭 확인
                 var tot = dc.getTextWidthInPixels(_tempS, _fStatX) + _gapX + _iconWX + _gapX
                         + dc.getTextWidthInPixels(_battS, _fStatX) + _gapX / 2 + _battWX;
+                if (_amInRow && _ampm.length() > 0) {        // 같은 줄에 오전/오후가 들어가는 경우
+                    tot += dc.getTextWidthInPixels(_ampm, _fAm) + _gapX;
+                }
                 _bigOk = (tot <= _R - _L);
                 _fitChecked = true;
             }

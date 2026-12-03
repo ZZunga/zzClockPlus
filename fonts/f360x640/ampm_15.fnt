@@ -1,0 +1,7 @@
+info face="TitilliumWeb" size=-21 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=15 base=14 scaleW=48 scaleH=17 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="ampm_15_0.png"
+chars count=3
+char id=65 x=1 y=1 width=13 height=15 xoffset=0 yoffset=-1 xadvance=13 page=0 chnl=15
+char id=77 x=15 y=1 width=18 height=15 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=80 x=34 y=1 width=12 height=15 xoffset=0 yoffset=-1 xadvance=12 page=0 chnl=15

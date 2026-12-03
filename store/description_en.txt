@@ -14,18 +14,25 @@ A rebuilt version of zzClock.
 - Temperature from the device sensor, in °C or °F (follow device or choose).
 - GPS signal bars: orange bars for signal strength, gray slashed icon when there is no signal.
 - Battery % and icon: green, yellow under 30%, red under 15%, and a charging icon.
-- Turn off "Show units" to hide C, % and AM/PM and make the status row bigger.
+- Turn off "Show units" to hide C and % and make the status row bigger.
 
 [Alerts]
 - GPS: if there is no GPS signal in the first 30 seconds after you start or resume recording, the background flashes red.
 - Parts mileage: after each activity the distance is added to up to 6 parts (chain, tires...). If any part is past its replacement distance, the background turns blue for 30 seconds after you start.
 
 [Supported devices]
-Edge 540 / 550 / 840 / 850 / 1040 / 1050 / 1060
+Edge 540 / 550 / 840 / 850 / 1040 / 1050 / 1060 / Explore 3 / Explore 3 Plus / MTB
 
 Change settings in the Garmin Connect IQ app or Garmin Express.
 
 [What's new]
+v1.0.3
+- Added support for Edge Explore 3, Edge Explore 3 Plus and Edge MTB.
+- Fixed the light background looking grey on Edge 1050 / 1060. It now matches the white of the built-in data fields.
+- Removed the "transparent" background option. With nothing painted, the previous frame was never cleared and the digits smeared on top of each other. Devices set to transparent switch to "match the device theme".
+- The colon in the clock now sits at the middle of the digits, with even spacing on both sides.
+- In 12-hour mode AM/PM now shows even when units are turned off. It used to be hidden along with them.
+- Reordered the settings (version, time format, temperature unit, background).
 v1.0.2
 - New background setting (match device screen / plain black-white / transparent)
 - Fixed a white background being painted when the device reports a transparent background

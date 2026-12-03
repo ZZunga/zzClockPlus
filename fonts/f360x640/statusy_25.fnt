@@ -1,0 +1,18 @@
+info face="TitilliumWeb" size=-32 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=24 base=22 scaleW=261 scaleH=27 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="statusy_25_0.png"
+chars count=14
+char id=37 x=1 y=1 width=18 height=25 xoffset=0 yoffset=-2 xadvance=18 page=0 chnl=15
+char id=45 x=20 y=1 width=13 height=11 xoffset=0 yoffset=11 xadvance=13 page=0 chnl=15
+char id=48 x=34 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=49 x=53 y=1 width=18 height=22 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=50 x=72 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=51 x=91 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=52 x=110 y=1 width=18 height=22 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=53 x=129 y=1 width=18 height=22 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=54 x=148 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=55 x=167 y=1 width=18 height=23 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=56 x=186 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=57 x=205 y=1 width=18 height=23 xoffset=0 yoffset=-1 xadvance=18 page=0 chnl=15
+char id=67 x=224 y=1 width=17 height=23 xoffset=0 yoffset=-1 xadvance=17 page=0 chnl=15
+char id=70 x=242 y=1 width=17 height=23 xoffset=0 yoffset=-1 xadvance=17 page=0 chnl=15

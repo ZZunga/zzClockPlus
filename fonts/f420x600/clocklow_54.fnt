@@ -12,4 +12,4 @@ char id=54 x=284 y=2 width=45 height=55 xoffset=0 yoffset=0 xadvance=42 page=0 c
 char id=55 x=331 y=2 width=45 height=54 xoffset=0 yoffset=1 xadvance=42 page=0 chnl=15
 char id=56 x=378 y=2 width=45 height=55 xoffset=0 yoffset=0 xadvance=42 page=0 chnl=15
 char id=57 x=425 y=2 width=45 height=55 xoffset=0 yoffset=0 xadvance=42 page=0 chnl=15
-char id=58 x=472 y=2 width=21 height=37 xoffset=-3 yoffset=17 xadvance=14 page=0 chnl=15
+char id=58 x=472 y=2 width=21 height=37 xoffset=-2 yoffset=9 xadvance=14 page=0 chnl=15

@@ -16,6 +16,12 @@
             <listEntry value="2">@Strings.Temp2</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.bgMode" title="@Strings.bgMode_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.bgAuto</listEntry>
+            <listEntry value="1">@Strings.bgPlain</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.showUnits" title="@Strings.UnitsTitle">
         <settingConfig type="boolean"/>
     </setting>
@@ -78,12 +84,5 @@
     </setting>
     <setting propertyKey="@Properties.value6" title="@Strings.Value6">
         <settingConfig type="numeric" min="0" max="1000000"/>
-    </setting>
-    <setting propertyKey="@Properties.bgMode" title="@Strings.bgMode_title">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.bgAuto</listEntry>
-            <listEntry value="1">@Strings.bgPlain</listEntry>
-            <listEntry value="2">@Strings.bgClear</listEntry>
-        </settingConfig>
     </setting>
 </settings>

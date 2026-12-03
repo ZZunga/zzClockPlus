@@ -1,0 +1,17 @@
+<fonts>
+    <font id="Clock" filename="clock_51.fnt" antialias="true" filter="0123456789:"/>
+    <font id="AmPm" filename="ampm_15.fnt" antialias="true" filter="AMP"/>
+    <font id="Status" filename="status_19.fnt" antialias="true" filter="0123456789-CF%"/>
+    <font id="StatusN" filename="statusn_25.fnt" antialias="true" filter="0123456789-CF%"/>
+    <font id="Icon" filename="icon_20.fnt" antialias="true" filter="01234ABCDEF"/>
+    <font id="IconN" filename="iconn_27.fnt" antialias="true" filter="01234ABCDEF"/>
+    <font id="StatusX" filename="statusx_32.fnt" antialias="true" filter="0123456789-CF%"/>
+    <font id="IconX" filename="iconx_32.fnt" antialias="true" filter="01234ABCDEF"/>
+    <font id="StatusY" filename="statusy_25.fnt" antialias="true" filter="0123456789-CF%"/>
+    <font id="IconY" filename="icony_26.fnt" antialias="true" filter="01234ABCDEF"/>
+    <font id="WClock" filename="wclock_60.fnt" antialias="true" filter="0123456789:"/>
+    <font id="WAmPm" filename="wampm_20.fnt" antialias="true" filter="AMP"/>
+    <font id="WStatus" filename="wstatus_37.fnt" antialias="true" filter="0123456789-CF%"/>
+    <font id="WIcon" filename="wicon_38.fnt" antialias="true" filter="01234ABCDEF"/>
+    <font id="ClockLow" filename="clocklow_51.fnt" antialias="true" filter="0123456789:"/>
+</fonts>
