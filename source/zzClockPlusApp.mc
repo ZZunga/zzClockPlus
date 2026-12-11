@@ -12,7 +12,7 @@ class zzClockPlusApp extends Application.AppBase {
     // 업데이트한 기기의 설정 화면에도 새 버전이 보이게 덮어쓴다.
     // onStart() 는 백그라운드 프로세스에서도 불려 설정값을 쓸 수 없으므로
     // 전경에서만 불리는 getInitialView() 에서 한다.
-    const APP_VERSION = "1.0.3";
+    const APP_VERSION = "1.0.4";
 
     function initialize() { AppBase.initialize(); }
 
